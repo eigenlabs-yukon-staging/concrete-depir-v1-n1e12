@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "title": "Starter: Finite-difference two-server PIR (4 KiB records) at n = 10^12",
+  "title": "Plain + Weighted Binary Finite-Difference Direct Sum 1*b30D9 + 1*w30D9 (S <= 128n record: W = 1.84B, -25.3% vs S <= 64n) at n = 10^12",
   "claims": [
     {
-      "statement": "For every odd D with 3 <= D <= m/2, the two-server finite-difference scheme of proof.md (one 4 KiB record per evaluation point, w = 32768 copies) is perfectly correct and perfectly private, and its per-server quantities and client gate counts match proof.md section 0 and costs.py.",
+      "statement": "Under Theorems A (Plain Binary FD with p* elimination) and B (Weighted Binary FD with p* elimination) of proof.md, both protocols are perfectly correct and perfectly private with exact per-server costs and client gate counts matching proof.md section 0 and costs.py; under the direct_sum conversion 1*b30D9 + 1*w30D9 at n = 10^12, the combined protocol achieves exact scores (W, S, C, L, P) = (1838874835, 105553116266496, 1838874685, 7356555078, 1005875177357312).",
       "evidence": [
         "proof.md",
         "costs.py"
@@ -14,59 +14,89 @@
         "size": "1e12",
         "kind": "theorem",
         "data": {
-          "family": "finite-differences",
-          "variant": "fd-table-4KiB",
-          "params": "integer m, odd integer D, 3 <= D <= m/2, k = 32768",
-          "costs_sha256": "200dd6a9032225ddcfc536803858e793dc9aa6f5ea5b6c5fcd628e9ea6b87b70",
-          "headline_point": {
-            "id": "m33D9",
-            "n0": "1263766732800",
-            "s1": [
-              "281474976710656",
-              "46938",
-              "46938",
-              "1538064384",
-              "33",
-              "2516135936458752",
-              "33",
-              "1538064384"
-            ],
-            "s2": [
-              "281474976710656",
-              "46938",
-              "46938",
-              "1538064384",
-              "33",
-              "2516135936458752",
-              "33",
-              "1538064384"
-            ],
-            "gq": "6051",
-            "gr": "6152304437",
-            "kc": "p",
-            "kp": "p"
-          },
+          "family": "plain-plus-weighted-finite-differences",
+          "variant": "bwfd-pstar-em-4KiB",
+          "params": "Theorem A plain b30D9 (m=30, D=9) + Theorem B weighted w30D9 (m1=30, D=9) via direct_sum 1*b30D9 + 1*w30D9",
+          "costs_sha256": "bfb35bb79e47e837b0c6076a58311a0121f911d6533d3390436d172832f51d2c",
+          "headline_points": [
+            {
+              "id": "b30D9",
+              "n0": "468816691200",
+              "s1": [
+                "35184372088832",
+                "27841",
+                "27841",
+                "912293888",
+                "102",
+                "309886963974144",
+                "30",
+                "912293888"
+              ],
+              "s2": [
+                "35184372088832",
+                "27841",
+                "27841",
+                "912293888",
+                "102",
+                "309886963974144",
+                "30",
+                "912293888"
+              ],
+              "gq": "8293",
+              "gr": "3649693166",
+              "kc": "p",
+              "kp": "p"
+            },
+            {
+              "id": "w30D9",
+              "n0": "535525785600",
+              "s1": [
+                "70368744177664",
+                "28277",
+                "28277",
+                "926580736",
+                "109",
+                "590435097116672",
+                "31",
+                "926580736"
+              ],
+              "s2": [
+                "70368744177664",
+                "28277",
+                "28277",
+                "926580736",
+                "109",
+                "590435097116672",
+                "31",
+                "926580736"
+              ],
+              "gq": "9110",
+              "gr": "3706844196",
+              "kc": "p",
+              "kp": "p"
+            }
+          ],
           "conversion": {
-            "kind": "pad",
-            "x": "m33D9",
-            "y": "",
+            "kind": "direct_sum",
+            "x": "b30D9",
+            "y": "w30D9",
             "a": "1",
             "b": "1"
           },
           "exact_scores": {
-            "W": "1538064417",
-            "S": "281474976710656",
-            "C": "1538064417",
-            "L": "6152310488",
-            "P": "2797610913169408"
+            "W": "1838874835",
+            "S": "105553116266496",
+            "C": "1838874685",
+            "L": "7356555078",
+            "P": "1005875177357312"
           }
         }
       }
     },
     {
-      "statement": "Server work W = 1538064417 at n = 10^12 (pad of m33D9).",
+      "statement": "Server work W = 1838874835 at n = 10^12 (direct_sum, 1*b30D9 + 1*w30D9).",
       "score": {
-        "numerator": "1538064417",
+        "numerator": "1838874835",
         "denominator": "1"
       },
       "evidence": [
@@ -75,9 +105,9 @@
       ]
     },
     {
-      "statement": "Per-server storage S = 281474976710656 bits at n = 10^12 (pad of m33D9).",
+      "statement": "Per-server storage S = 105553116266496 bits at n = 10^12 (direct_sum, 1*b30D9 + 1*w30D9).",
       "score": {
-        "numerator": "281474976710656",
+        "numerator": "105553116266496",
         "denominator": "1"
       },
       "evidence": [
@@ -86,9 +116,9 @@
       ]
     },
     {
-      "statement": "Per-server communication C = 1538064417 bits at n = 10^12 (pad of m33D9).",
+      "statement": "Per-server communication C = 1838874685 bits at n = 10^12 (direct_sum, 1*b30D9 + 1*w30D9).",
       "score": {
-        "numerator": "1538064417",
+        "numerator": "1838874685",
         "denominator": "1"
       },
       "evidence": [
@@ -97,9 +127,9 @@
       ]
     },
     {
-      "statement": "Client work L = 6152310488 gates at n = 10^12 (pad of m33D9).",
+      "statement": "Client work L = 7356555078 gates at n = 10^12 (direct_sum, 1*b30D9 + 1*w30D9).",
       "score": {
-        "numerator": "6152310488",
+        "numerator": "7356555078",
         "denominator": "1"
       },
       "evidence": [
@@ -108,9 +138,9 @@
       ]
     },
     {
-      "statement": "Preprocessing P = 2797610913169408 units at n = 10^12 (pad of m33D9).",
+      "statement": "Preprocessing P = 1005875177357312 units at n = 10^12 (direct_sum, 1*b30D9 + 1*w30D9).",
       "score": {
-        "numerator": "2797610913169408",
+        "numerator": "1005875177357312",
         "denominator": "1"
       },
       "evidence": [
@@ -123,7 +153,7 @@
     {
       "id": "run_costs",
       "source": "costs.py",
-      "purpose": "Run starter small_case_test() and emit declared native points in the Docker sandbox.",
+      "purpose": "Run exhaustive small_case_test(), strict ODC audits, and emit declared native points b30D9 and w30D9 in the Docker sandbox.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -166,47 +196,75 @@
         "k": 12,
         "pts": [
           {
-            "id": "m33D9",
-            "n0": "1263766732800",
+            "id": "b30D9",
+            "n0": "468816691200",
             "s1": [
-              "281474976710656",
-              "46938",
-              "46938",
-              "1538064384",
-              "33",
-              "2516135936458752",
-              "33",
-              "1538064384"
+              "35184372088832",
+              "27841",
+              "27841",
+              "912293888",
+              "102",
+              "309886963974144",
+              "30",
+              "912293888"
             ],
             "s2": [
-              "281474976710656",
-              "46938",
-              "46938",
-              "1538064384",
-              "33",
-              "2516135936458752",
-              "33",
-              "1538064384"
+              "35184372088832",
+              "27841",
+              "27841",
+              "912293888",
+              "102",
+              "309886963974144",
+              "30",
+              "912293888"
             ],
-            "gq": "6051",
-            "gr": "6152304437",
+            "gq": "8293",
+            "gr": "3649693166",
+            "kc": "p",
+            "kp": "p"
+          },
+          {
+            "id": "w30D9",
+            "n0": "535525785600",
+            "s1": [
+              "70368744177664",
+              "28277",
+              "28277",
+              "926580736",
+              "109",
+              "590435097116672",
+              "31",
+              "926580736"
+            ],
+            "s2": [
+              "70368744177664",
+              "28277",
+              "28277",
+              "926580736",
+              "109",
+              "590435097116672",
+              "31",
+              "926580736"
+            ],
+            "gq": "9110",
+            "gr": "3706844196",
             "kc": "p",
             "kp": "p"
           }
         ],
         "conversion": {
-          "kind": "pad",
-          "x": "m33D9",
-          "y": "",
+          "kind": "direct_sum",
+          "x": "b30D9",
+          "y": "w30D9",
           "a": "1",
           "b": "1"
         },
         "claimed_scores": {
-          "W": "1538064417",
-          "S": "281474976710656",
-          "C": "1538064417",
-          "L": "6152310488",
-          "P": "2797610913169408"
+          "W": "1838874835",
+          "S": "105553116266496",
+          "C": "1838874685",
+          "L": "7356555078",
+          "P": "1005875177357312"
         }
       }
     }
