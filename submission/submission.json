@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "title": "Starter: Finite-difference two-server PIR (4 KiB records) at n = 10^12",
+  "title": "Power-of-2 Block 3-Simplex PIR with Range-Pruned Run-Encoded Unranking & Gated One-Hot s3K72b8 (L = 100,100, -5.36% L & C*L records) at n = 10^12",
   "claims": [
     {
-      "statement": "For every odd D with 3 <= D <= m/2, the two-server finite-difference scheme of proof.md (one 4 KiB record per evaluation point, w = 32768 copies) is perfectly correct and perfectly private, and its per-server quantities and client gate counts match proof.md section 0 and costs.py.",
+      "statement": "For integers K >= 8 and b >= 3 (a = 2^b, m = K*a, block size w = 32768), the power-of-2 block 3-simplex PIR protocol with range-pruned carry-only thermometer run-encoded unranking, shared offset differences, and recursive gated 1-hot expansion of proof.md is perfectly correct and perfectly private with exact per-server quantities and exact client gate counts matching proof.md section 0 and costs.py; under the pad conversion at n = 10^12 for s3K72b8 (K = 72, b = 8), it achieves exact scores (W, S, C, L, P) = (5003617220608, 1000593162240, 36864, 100100, 1000593162240).",
       "evidence": [
         "proof.md",
         "costs.py"
@@ -14,59 +14,61 @@
         "size": "1e12",
         "kind": "theorem",
         "data": {
-          "family": "finite-differences",
-          "variant": "fd-table-4KiB",
-          "params": "integer m, odd integer D, 3 <= D <= m/2, k = 32768",
-          "costs_sha256": "200dd6a9032225ddcfc536803858e793dc9aa6f5ea5b6c5fcd628e9ea6b87b70",
-          "headline_point": {
-            "id": "m33D9",
-            "n0": "1263766732800",
-            "s1": [
-              "281474976710656",
-              "46938",
-              "46938",
-              "1538064384",
-              "33",
-              "2516135936458752",
-              "33",
-              "1538064384"
-            ],
-            "s2": [
-              "281474976710656",
-              "46938",
-              "46938",
-              "1538064384",
-              "33",
-              "2516135936458752",
-              "33",
-              "1538064384"
-            ],
-            "gq": "6051",
-            "gr": "6152304437",
-            "kc": "p",
-            "kp": "p"
-          },
+          "family": "block-3-simplex",
+          "variant": "simplex-pow2-3d-runenc",
+          "params": "K >= 8, b >= 3 (a = 2^b); pad s3K72b8",
+          "costs_sha256": "8861be0691e76de634f02e0d1f1705aded97bac94d631a01efbea0ca9447b0b1",
+          "headline_points": [
+            {
+              "id": "s3K72b8",
+              "n0": "1000593162240",
+              "s1": [
+                "1000593162240",
+                "30535680",
+                "30535680",
+                "1000593162240",
+                "4003024058368",
+                "0",
+                "18432",
+                "18432"
+              ],
+              "s2": [
+                "1000593162240",
+                "30535680",
+                "30535680",
+                "1000593162240",
+                "4003024058368",
+                "0",
+                "18432",
+                "18432"
+              ],
+              "gq": "44805",
+              "gr": "55295",
+              "kc": "p",
+              "kp": "p"
+            }
+          ],
           "conversion": {
             "kind": "pad",
-            "x": "m33D9",
+            "x": "s3K72b8",
             "y": "",
-            "a": "1",
-            "b": "1"
+            "a": "0",
+            "b": "0"
           },
           "exact_scores": {
-            "W": "1538064417",
-            "S": "281474976710656",
-            "C": "1538064417",
-            "L": "6152310488",
-            "P": "2797610913169408"
+            "W": "5003617220608",
+            "S": "1000593162240",
+            "C": "36864",
+            "L": "100100",
+            "P": "1000593162240"
           }
         }
       }
     },
     {
-      "statement": "Server work W = 1538064417 at n = 10^12 (pad of m33D9).",
+      "statement": "Server work W = 5003617220608 at n = 10^12 (pad, s3K72b8).",
       "score": {
-        "numerator": "1538064417",
+        "numerator": "5003617220608",
         "denominator": "1"
       },
       "evidence": [
@@ -75,9 +77,9 @@
       ]
     },
     {
-      "statement": "Per-server storage S = 281474976710656 bits at n = 10^12 (pad of m33D9).",
+      "statement": "Per-server storage S = 1000593162240 bits at n = 10^12 (pad, s3K72b8).",
       "score": {
-        "numerator": "281474976710656",
+        "numerator": "1000593162240",
         "denominator": "1"
       },
       "evidence": [
@@ -86,9 +88,9 @@
       ]
     },
     {
-      "statement": "Per-server communication C = 1538064417 bits at n = 10^12 (pad of m33D9).",
+      "statement": "Per-server communication C = 36864 bits at n = 10^12 (pad, s3K72b8).",
       "score": {
-        "numerator": "1538064417",
+        "numerator": "36864",
         "denominator": "1"
       },
       "evidence": [
@@ -97,9 +99,9 @@
       ]
     },
     {
-      "statement": "Client work L = 6152310488 gates at n = 10^12 (pad of m33D9).",
+      "statement": "Client work L = 100100 gates at n = 10^12 (pad, s3K72b8).",
       "score": {
-        "numerator": "6152310488",
+        "numerator": "100100",
         "denominator": "1"
       },
       "evidence": [
@@ -108,9 +110,9 @@
       ]
     },
     {
-      "statement": "Preprocessing P = 2797610913169408 units at n = 10^12 (pad of m33D9).",
+      "statement": "Preprocessing P = 1000593162240 units at n = 10^12 (pad, s3K72b8).",
       "score": {
-        "numerator": "2797610913169408",
+        "numerator": "1000593162240",
         "denominator": "1"
       },
       "evidence": [
@@ -123,7 +125,7 @@
     {
       "id": "run_costs",
       "source": "costs.py",
-      "purpose": "Run starter small_case_test() and emit declared native points in the Docker sandbox.",
+      "purpose": "Run exhaustive small_case_test(), E2E retrieval, zero-exemption small-case and exhaustive headline (72, 8) ANY-WIRE ODC audits, and emit declared native point s3K72b8 in the Docker sandbox.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -166,50 +168,49 @@
         "k": 12,
         "pts": [
           {
-            "id": "m33D9",
-            "n0": "1263766732800",
+            "id": "s3K72b8",
+            "n0": "1000593162240",
             "s1": [
-              "281474976710656",
-              "46938",
-              "46938",
-              "1538064384",
-              "33",
-              "2516135936458752",
-              "33",
-              "1538064384"
+              "1000593162240",
+              "30535680",
+              "30535680",
+              "1000593162240",
+              "4003024058368",
+              "0",
+              "18432",
+              "18432"
             ],
             "s2": [
-              "281474976710656",
-              "46938",
-              "46938",
-              "1538064384",
-              "33",
-              "2516135936458752",
-              "33",
-              "1538064384"
+              "1000593162240",
+              "30535680",
+              "30535680",
+              "1000593162240",
+              "4003024058368",
+              "0",
+              "18432",
+              "18432"
             ],
-            "gq": "6051",
-            "gr": "6152304437",
+            "gq": "44805",
+            "gr": "55295",
             "kc": "p",
             "kp": "p"
           }
         ],
         "conversion": {
           "kind": "pad",
-          "x": "m33D9",
+          "x": "s3K72b8",
           "y": "",
-          "a": "1",
-          "b": "1"
+          "a": "0",
+          "b": "0"
         },
         "claimed_scores": {
-          "W": "1538064417",
-          "S": "281474976710656",
-          "C": "1538064417",
-          "L": "6152310488",
-          "P": "2797610913169408"
+          "W": "5003617220608",
+          "S": "1000593162240",
+          "C": "36864",
+          "L": "100100",
+          "P": "1000593162240"
         }
       }
     }
-  ],
-  "prior_results": []
+  ]
 }
