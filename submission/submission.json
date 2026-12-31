@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "title": "Starter: Finite-difference two-server PIR (4 KiB records) at n = 10^12",
+  "title": "Half-space folded binary finite-difference PIR with p* Euler-parity elimination (S <= 4n) at n = 10^12",
   "claims": [
     {
-      "statement": "For every odd D with 3 <= D <= m/2, the two-server finite-difference scheme of proof.md (one 4 KiB record per evaluation point, w = 32768 copies) is perfectly correct and perfectly private, and its per-server quantities and client gate counts match proof.md section 0 and costs.py.",
+      "statement": "For every integer r >= 4 (D = 2r + 1, m = 4r + 1, w = 32768), the half-space complement-folded binary two-server finite-difference PIR protocol of proof.md with single-coordinate p* Euler-parity elimination, pure XOR/XNOR folded syndrome Answer, deterministic E+M complement colex unranking (built with verbatim reference_circuits.py complementary-input folding), and monotone-thermometer weight-gated Reconstruct is perfectly correct and perfectly private, and its exact per-server quantities and client gate counts match proof.md section 0 and costs.py; under the copies conversion (6 copies of h25D13) at n = 10^12, it achieves exact scores (W, S, C, L, P) = (37365548226, 3298534883328, 37365547033, 149530208945, 32888020795392).",
       "evidence": [
         "proof.md",
         "costs.py"
@@ -14,59 +14,58 @@
         "size": "1e12",
         "kind": "theorem",
         "data": {
-          "family": "finite-differences",
-          "variant": "fd-table-4KiB",
-          "params": "integer m, odd integer D, 3 <= D <= m/2, k = 32768",
-          "costs_sha256": "200dd6a9032225ddcfc536803858e793dc9aa6f5ea5b6c5fcd628e9ea6b87b70",
-          "headline_point": {
-            "id": "m33D9",
-            "n0": "1263766732800",
-            "s1": [
-              "281474976710656",
-              "46938",
-              "46938",
-              "1538064384",
-              "33",
-              "2516135936458752",
-              "33",
-              "1538064384"
-            ],
-            "s2": [
-              "281474976710656",
-              "46938",
-              "46938",
-              "1538064384",
-              "33",
-              "2516135936458752",
-              "33",
-              "1538064384"
-            ],
-            "gq": "6051",
-            "gr": "6152304437",
-            "kc": "p",
-            "kp": "p"
-          },
+          "family": "halfspace-folded-binary-fd",
+          "variant": "hsbfd-pstar-em-4KiB",
+          "params": "integer r >= 4 (D = 2r + 1, m = 4r + 1, w = 32768)",
+          "costs_sha256": "fe761fb64e014d533c7662ef17e3c6202a406561bffaef0dbcbd72901829d9d2",
+          "headline_points": [
+            {
+              "id": "h25D13",
+              "n0": "170403430400",
+              "s1": [
+                "549755813888",
+                "190051",
+                "190051",
+                "6227591168",
+                "203",
+                "4931580985344",
+                "25",
+                "6227591168"
+              ],
+              "s2": [
+                "549755813888",
+                "190051",
+                "190051",
+                "6227591168",
+                "203",
+                "4931580985344",
+                "25",
+                "6227591168"
+              ],
+              "gq": "5951",
+              "gr": "24921700466",
+              "kc": "p",
+              "kp": "p"
+            }
+          ],
           "conversion": {
-            "kind": "pad",
-            "x": "m33D9",
-            "y": "",
-            "a": "1",
-            "b": "1"
+            "kind": "copies",
+            "x": "h25D13"
           },
           "exact_scores": {
-            "W": "1538064417",
-            "S": "281474976710656",
-            "C": "1538064417",
-            "L": "6152310488",
-            "P": "2797610913169408"
+            "W": "37365548226",
+            "S": "3298534883328",
+            "C": "37365547033",
+            "L": "149530208945",
+            "P": "32888020795392"
           }
         }
       }
     },
     {
-      "statement": "Server work W = 1538064417 at n = 10^12 (pad of m33D9).",
+      "statement": "Server work W = 37365548226 at n = 10^12 (copies, 6*h25D13).",
       "score": {
-        "numerator": "1538064417",
+        "numerator": "37365548226",
         "denominator": "1"
       },
       "evidence": [
@@ -75,9 +74,9 @@
       ]
     },
     {
-      "statement": "Per-server storage S = 281474976710656 bits at n = 10^12 (pad of m33D9).",
+      "statement": "Per-server storage S = 3298534883328 bits at n = 10^12 (copies, 6*h25D13).",
       "score": {
-        "numerator": "281474976710656",
+        "numerator": "3298534883328",
         "denominator": "1"
       },
       "evidence": [
@@ -86,9 +85,9 @@
       ]
     },
     {
-      "statement": "Per-server communication C = 1538064417 bits at n = 10^12 (pad of m33D9).",
+      "statement": "Per-server communication C = 37365547033 bits at n = 10^12 (copies, 6*h25D13).",
       "score": {
-        "numerator": "1538064417",
+        "numerator": "37365547033",
         "denominator": "1"
       },
       "evidence": [
@@ -97,9 +96,9 @@
       ]
     },
     {
-      "statement": "Client work L = 6152310488 gates at n = 10^12 (pad of m33D9).",
+      "statement": "Client work L = 149530208945 gates at n = 10^12 (copies, 6*h25D13).",
       "score": {
-        "numerator": "6152310488",
+        "numerator": "149530208945",
         "denominator": "1"
       },
       "evidence": [
@@ -108,9 +107,9 @@
       ]
     },
     {
-      "statement": "Preprocessing P = 2797610913169408 units at n = 10^12 (pad of m33D9).",
+      "statement": "Preprocessing P = 32888020795392 units at n = 10^12 (copies, 6*h25D13).",
       "score": {
-        "numerator": "2797610913169408",
+        "numerator": "32888020795392",
         "denominator": "1"
       },
       "evidence": [
@@ -123,7 +122,7 @@
     {
       "id": "run_costs",
       "source": "costs.py",
-      "purpose": "Run starter small_case_test() and emit declared native points in the Docker sandbox.",
+      "purpose": "Run exhaustive small_case_test(), strict ODC audits, and emit declared native point h25D13 in the Docker sandbox.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -166,47 +165,44 @@
         "k": 12,
         "pts": [
           {
-            "id": "m33D9",
-            "n0": "1263766732800",
+            "id": "h25D13",
+            "n0": "170403430400",
             "s1": [
-              "281474976710656",
-              "46938",
-              "46938",
-              "1538064384",
-              "33",
-              "2516135936458752",
-              "33",
-              "1538064384"
+              "549755813888",
+              "190051",
+              "190051",
+              "6227591168",
+              "203",
+              "4931580985344",
+              "25",
+              "6227591168"
             ],
             "s2": [
-              "281474976710656",
-              "46938",
-              "46938",
-              "1538064384",
-              "33",
-              "2516135936458752",
-              "33",
-              "1538064384"
+              "549755813888",
+              "190051",
+              "190051",
+              "6227591168",
+              "203",
+              "4931580985344",
+              "25",
+              "6227591168"
             ],
-            "gq": "6051",
-            "gr": "6152304437",
+            "gq": "5951",
+            "gr": "24921700466",
             "kc": "p",
             "kp": "p"
           }
         ],
         "conversion": {
-          "kind": "pad",
-          "x": "m33D9",
-          "y": "",
-          "a": "1",
-          "b": "1"
+          "kind": "copies",
+          "x": "h25D13"
         },
         "claimed_scores": {
-          "W": "1538064417",
-          "S": "281474976710656",
-          "C": "1538064417",
-          "L": "6152310488",
-          "P": "2797610913169408"
+          "W": "37365548226",
+          "S": "3298534883328",
+          "C": "37365547033",
+          "L": "149530208945",
+          "P": "32888020795392"
         }
       }
     }
