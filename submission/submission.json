@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "title": "Starter: Finite-difference two-server PIR (4 KiB records) at n = 10^12",
+  "title": "Aligned-Gap Zero-Masking Affine-Pad Bilinear Four-Russians 3-Simplex PIR with Range-Pruned Run-Encoded Unranking s3frpgK114b7c2 (L = 127,814, -6.75% strong dominance & W*L record) at n = 10^12",
   "claims": [
     {
-      "statement": "For every odd D with 3 <= D <= m/2, the two-server finite-difference scheme of proof.md (one 4 KiB record per evaluation point, w = 32768 copies) is perfectly correct and perfectly private, and its per-server quantities and client gate counts match proof.md section 0 and costs.py.",
+      "statement": "For integers K >= 8, b >= 3 (a = 2^b), k = 2^c >= 1 with payload width w_eff = k*(K - 2)*a satisfying w // 2 < w_eff <= w (block size w = 32768), and per-group chunk partitions P_0, ..., P_{K-1} of a with T_u >= 2, g_{u,i} >= 3, and at least 3 groups containing g_max = max_{u,i} g_{u,i}, the aligned-gap zero-masking affine-pad mixed-T bilinear Four-Russians 3-simplex PIR protocol with range-pruned run-encoded unranking of proof.md is perfectly correct and perfectly private with exact per-server quantities and exact client gate counts matching proof.md section 0 and costs.py; under the pad conversion at n = 10^12 for s3frpgK114b7c2 (K=114, b=7, k=2, w_eff=28672, 21 groups with T=18 partition (8^2, 7^16) and 93 groups with T=19 partition (7^14, 6^5)), it achieves exact scores (W, S, C, L, P) = (140237232954, 999110085963776, 43776, 127814, 1921735996706816).",
       "evidence": [
         "proof.md",
         "costs.py"
@@ -14,59 +14,61 @@
         "size": "1e12",
         "kind": "theorem",
         "data": {
-          "family": "finite-differences",
-          "variant": "fd-table-4KiB",
-          "params": "integer m, odd integer D, 3 <= D <= m/2, k = 32768",
-          "costs_sha256": "200dd6a9032225ddcfc536803858e793dc9aa6f5ea5b6c5fcd628e9ea6b87b70",
-          "headline_point": {
-            "id": "m33D9",
-            "n0": "1263766732800",
-            "s1": [
-              "281474976710656",
-              "46938",
-              "46938",
-              "1538064384",
-              "33",
-              "2516135936458752",
-              "33",
-              "1538064384"
-            ],
-            "s2": [
-              "281474976710656",
-              "46938",
-              "46938",
-              "1538064384",
-              "33",
-              "2516135936458752",
-              "33",
-              "1538064384"
-            ],
-            "gq": "6051",
-            "gr": "6152304437",
-            "kc": "p",
-            "kp": "p"
-          },
+          "family": "aligned-gap-zero-masking-affine-pad-bilinear-fr-3simplex",
+          "variant": "s3frpg-mixed-T-runenc-4KiB",
+          "params": "K >= 8, b >= 3 (a = 2^b), k = 2^c >= 1, w//2 < w_eff = k*(K-2)*a <= w, T_u >= 2, g_{u,i} >= 3, |S_max| >= 3; pad s3frpgK114b7c2",
+          "costs_sha256": "b9e4739e2bec8ea7be64e79cf7899fae3f350945eb67a2eb1004cd79ebfe5f5f",
+          "headline_points": [
+            {
+              "id": "s3frpgK114b7c2",
+              "n0": "1008579117056",
+              "s1": [
+                "999110085963776",
+                "2280324",
+                "2280324",
+                "65381449728",
+                "65515576122",
+                "922625910743040",
+                "14592",
+                "29184"
+              ],
+              "s2": [
+                "999110085963776",
+                "2280324",
+                "2280324",
+                "65381449728",
+                "65515576122",
+                "922625910743040",
+                "14592",
+                "29184"
+              ],
+              "gq": "40261",
+              "gr": "87553",
+              "kc": "p",
+              "kp": "p"
+            }
+          ],
           "conversion": {
             "kind": "pad",
-            "x": "m33D9",
+            "x": "s3frpgK114b7c2",
             "y": "",
-            "a": "1",
-            "b": "1"
+            "a": "0",
+            "b": "0"
           },
           "exact_scores": {
-            "W": "1538064417",
-            "S": "281474976710656",
-            "C": "1538064417",
-            "L": "6152310488",
-            "P": "2797610913169408"
+            "W": "140237232954",
+            "S": "999110085963776",
+            "C": "43776",
+            "L": "127814",
+            "P": "1921735996706816"
           }
         }
       }
     },
     {
-      "statement": "Server work W = 1538064417 at n = 10^12 (pad of m33D9).",
+      "statement": "Server work W = 140237232954 at n = 10^12 (pad, s3frpgK114b7c2).",
       "score": {
-        "numerator": "1538064417",
+        "numerator": "140237232954",
         "denominator": "1"
       },
       "evidence": [
@@ -75,9 +77,9 @@
       ]
     },
     {
-      "statement": "Per-server storage S = 281474976710656 bits at n = 10^12 (pad of m33D9).",
+      "statement": "Per-server storage S = 999110085963776 bits at n = 10^12 (pad, s3frpgK114b7c2).",
       "score": {
-        "numerator": "281474976710656",
+        "numerator": "999110085963776",
         "denominator": "1"
       },
       "evidence": [
@@ -86,9 +88,9 @@
       ]
     },
     {
-      "statement": "Per-server communication C = 1538064417 bits at n = 10^12 (pad of m33D9).",
+      "statement": "Per-server communication C = 43776 bits at n = 10^12 (pad, s3frpgK114b7c2).",
       "score": {
-        "numerator": "1538064417",
+        "numerator": "43776",
         "denominator": "1"
       },
       "evidence": [
@@ -97,9 +99,9 @@
       ]
     },
     {
-      "statement": "Client work L = 6152310488 gates at n = 10^12 (pad of m33D9).",
+      "statement": "Client work L = 127814 gates at n = 10^12 (pad, s3frpgK114b7c2).",
       "score": {
-        "numerator": "6152310488",
+        "numerator": "127814",
         "denominator": "1"
       },
       "evidence": [
@@ -108,9 +110,9 @@
       ]
     },
     {
-      "statement": "Preprocessing P = 2797610913169408 units at n = 10^12 (pad of m33D9).",
+      "statement": "Preprocessing P = 1921735996706816 units at n = 10^12 (pad, s3frpgK114b7c2).",
       "score": {
-        "numerator": "2797610913169408",
+        "numerator": "1921735996706816",
         "denominator": "1"
       },
       "evidence": [
@@ -123,7 +125,7 @@
     {
       "id": "run_costs",
       "source": "costs.py",
-      "purpose": "Run starter small_case_test() and emit declared native points in the Docker sandbox.",
+      "purpose": "Run exhaustive small_case_test(), aligned-gap E2E retrieval, strict zero-exemption ODC and sound headline (114, 7) ANY-WIRE ODC audits, and emit declared native point s3frpgK114b7c2 in the Docker sandbox.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -166,50 +168,49 @@
         "k": 12,
         "pts": [
           {
-            "id": "m33D9",
-            "n0": "1263766732800",
+            "id": "s3frpgK114b7c2",
+            "n0": "1008579117056",
             "s1": [
-              "281474976710656",
-              "46938",
-              "46938",
-              "1538064384",
-              "33",
-              "2516135936458752",
-              "33",
-              "1538064384"
+              "999110085963776",
+              "2280324",
+              "2280324",
+              "65381449728",
+              "65515576122",
+              "922625910743040",
+              "14592",
+              "29184"
             ],
             "s2": [
-              "281474976710656",
-              "46938",
-              "46938",
-              "1538064384",
-              "33",
-              "2516135936458752",
-              "33",
-              "1538064384"
+              "999110085963776",
+              "2280324",
+              "2280324",
+              "65381449728",
+              "65515576122",
+              "922625910743040",
+              "14592",
+              "29184"
             ],
-            "gq": "6051",
-            "gr": "6152304437",
+            "gq": "40261",
+            "gr": "87553",
             "kc": "p",
             "kp": "p"
           }
         ],
         "conversion": {
           "kind": "pad",
-          "x": "m33D9",
+          "x": "s3frpgK114b7c2",
           "y": "",
-          "a": "1",
-          "b": "1"
+          "a": "0",
+          "b": "0"
         },
         "claimed_scores": {
-          "W": "1538064417",
-          "S": "281474976710656",
-          "C": "1538064417",
-          "L": "6152310488",
-          "P": "2797610913169408"
+          "W": "140237232954",
+          "S": "999110085963776",
+          "C": "43776",
+          "L": "127814",
+          "P": "1921735996706816"
         }
       }
     }
-  ],
-  "prior_results": []
+  ]
 }
